@@ -1,11 +1,7 @@
 package com.executionEngine;
 
-import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.Locatable;
 
 import com.actionKeywords.ActionKeywords;
 import com.constants.Constants;
@@ -19,8 +15,6 @@ public class Engine {
 	
 	public static String keyword;
 	public static By locator;
-	
-	
 
 	//Also we can use Constructor to avoid initialize the object
 	public void getActionKeywords( ) {

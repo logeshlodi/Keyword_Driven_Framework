@@ -1,18 +1,20 @@
 package com.actionKeywords;
 
+
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.opera.OperaDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.executionEngine.Engine;
 import com.utilities.ExcelUtilities;
-
-import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class ActionKeywords {
 
@@ -66,7 +68,21 @@ public class ActionKeywords {
 
 	// click()
 	public static void click() {
-		WebElement searchButton = driver.findElement(Engine.locator);
+		WebElement searchButton = driver.findElement(Engine.locator);		
+		searchButton.click();
+	}
+
+	// clickLinks()
+	public static void clickLinks() {
+		WebElement searchButton = driver.findElement(By.linkText("Directory"));
+		
+		Actions actions= new Actions(driver);
+
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		wait.until(ExpectedConditions.elementToBeClickable(searchButton));
+		actions.moveToElement(searchButton);
+		actions.build().perform();
+		
 		searchButton.click();
 	}
 
@@ -75,7 +91,7 @@ public class ActionKeywords {
 	 * driver.findElement(By.id("btnLogin")); loginButton.click(); }
 	 * 
 	 * //clickDirectory() public static void clickDirectory() { WebElement directory
-	 * = driver.findElement(By.linkText("Directory")); directory.click(); }
+	 * driver.findElement(By.linkText("Directory")); directory.click(); }
 	 */
 
 	// selectQALead()
@@ -88,6 +104,10 @@ public class ActionKeywords {
 	/*
 	 * //clickSearch() public static void clickSearch() { WebElement searchButton =
 	 * driver.findElement(By.id("searchBtn")); searchButton.click(); }
+	 */
+
+	/*
+	 * // closeURL() public static void closeURL() { driver.quit(); }
 	 */
 
 }

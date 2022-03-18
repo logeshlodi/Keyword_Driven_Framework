@@ -1,7 +1,6 @@
 package com.utilities;
 
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import org.apache.poi.xssf.usermodel.XSSFCell;
@@ -31,7 +30,7 @@ public class ExcelUtilities {
 
 		workBook = new XSSFWorkbook(file);
 
-		sheet = workBook.getSheet("Login to OrangeHRM");
+		sheet = workBook.getSheet("OrangeHRM");
 		
 		totalRows = sheet.getLastRowNum();
 
