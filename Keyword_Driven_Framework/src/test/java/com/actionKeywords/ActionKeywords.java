@@ -56,18 +56,24 @@ public class ActionKeywords {
 
 	// enterUserName()
 	public static void enterUserName() {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
+
 		WebElement userName = driver.findElement(Engine.locator);
 		userName.sendKeys(ExcelUtilities.DataColumnValue);
 	}
 
 	// enterPassword()
 	public static void enterPassword() {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
+
 		WebElement password = driver.findElement(Engine.locator);
 		password.sendKeys(ExcelUtilities.DataColumnValue);
 	}
 
 	// click()
 	public static void click() {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(300));
+
 		WebElement searchButton = driver.findElement(Engine.locator);		
 		searchButton.click();
 	}
