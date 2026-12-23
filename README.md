@@ -68,22 +68,21 @@ source. More in [docs/architecture.md](docs/architecture.md).
 .
 ├── .github/                    CI, live workflow, Dependabot, templates, CODEOWNERS
 ├── docs/                       Guide, interview prep, enterprise notes, validation report
-└── Keyword_Driven_Framework/   The Maven project
-    ├── docker-compose.yml      Selenium Grid (chrome, firefox, edge profiles)
-    ├── mvnw, mvnw.cmd, .mvn/   Maven wrapper
-    ├── pom.xml
-    └── src
-        ├── main/java/com/lodi/kdf
-        │   ├── actionkeywords/   ActionKeywords (the keyword library), @Keyword
-        │   ├── config/           FrameworkConfig
-        │   ├── constants/        Constants (columns, sheet names, locator types)
-        │   ├── driver/           BrowserFactory, BrowserType
-        │   ├── executionengine/  Engine, KeywordRegistry, TestCaseRunner, StepFailedException
-        │   ├── practice/         PracticeSite (local web server)
-        │   └── utilities/        ExcelUtilities, Locators, TestStep, TestCase, Variables
-        ├── main/resources        kdf.properties, simplelogger.properties, practice-site/
-        ├── test/java/com/lodi/kdf  Unit tests, WorkbookTest, suites/ (browser suites)
-        └── test/resources        TestDataCore.xlsx, junit-platform.properties
+├── docker-compose.yml          Selenium Grid (chrome, firefox, edge profiles)
+├── mvnw, mvnw.cmd, .mvn/       Maven wrapper
+├── pom.xml
+└── src
+    ├── main/java/com/lodi/kdf
+    │   ├── actionkeywords/   ActionKeywords (the keyword library), @Keyword
+    │   ├── config/           FrameworkConfig
+    │   ├── constants/        Constants (columns, sheet names, locator types)
+    │   ├── driver/           BrowserFactory, BrowserType
+    │   ├── executionengine/  Engine, KeywordRegistry, TestCaseRunner, StepFailedException
+    │   ├── practice/         PracticeSite (local web server)
+    │   └── utilities/        ExcelUtilities, Locators, TestStep, TestCase, Variables
+    ├── main/resources        kdf.properties, simplelogger.properties, practice-site/
+    ├── test/java/com/lodi/kdf  Unit tests, WorkbookTest, suites/ (browser suites)
+    └── test/resources        TestDataCore.xlsx, junit-platform.properties
 ```
 
 ## Prerequisites
