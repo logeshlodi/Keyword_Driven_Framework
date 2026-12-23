@@ -4,6 +4,7 @@
 [![Live OrangeHRM demo](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A learning project for the **keyword-driven** test automation pattern. Test steps live in an
 Excel workbook; a small engine reads each row and calls the Java method named in its
@@ -190,3 +191,7 @@ questions with answers, real scenarios, common mistakes and trade-offs for each 
 ## Future enhancements
 
 See the "Future improvements" section of the [validation report](docs/validation-report.md#future-improvements).
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2022-2026 Logesh V.

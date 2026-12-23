@@ -14,6 +14,14 @@
     </description>
     <url>https://github.com/logeshlodi/Keyword_Driven_Framework</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <properties>
         <!-- One Java version for compiler, enforcer and CI (see .github/workflows/ci.yml). -->
         <java.version>25</java.version>

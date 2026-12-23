@@ -26,7 +26,7 @@
 ### Phase 3: documentation
 - README rewrite, learning roadmap, architecture, enterprise notes, setup and
   troubleshooting, migration notes, interview prep, validation report.
-- Contributing guide, security policy, issue and pull request templates, CODEOWNERS.
+- MIT licence; contributing guide, security policy, issue and pull request templates, CODEOWNERS.
 
 ## 0.0.1 (2022 to 2024)
 - Eclipse Maven project: Excel-driven keywords for the OrangeHRM demo, reflection engine.

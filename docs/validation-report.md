@@ -63,7 +63,7 @@ box. The workbook path only worked on Windows.
 | `.github/workflows/ci.yml`, `live.yml` | CI (new) | No CI | verify, ui, grid jobs; weekly live run | No |
 | `.github/dependabot.yml` | Updates (new) | Only default Dependabot | Grouped Maven and Actions updates | No |
 | `.gitattributes` | Line endings (new) | n/a | LF everywhere, CRLF for `.cmd`, binary `.xlsx` | No |
-| Community files | New | None | CONTRIBUTING, SECURITY, CHANGELOG, templates, CODEOWNERS, `.vscode/extensions.json` | No |
+| Community files | New | None | LICENSE (MIT), CONTRIBUTING, SECURITY, CHANGELOG, templates, CODEOWNERS, `.vscode/extensions.json` | No |
 
 ## Dependency report
 
@@ -122,7 +122,6 @@ reports, if the HTML surefire report is not enough.
 **Medium**
 - Excel is binary: changes are hard to review and merge. Mitigated by `WorkbookTest` and the
   PR template's request to describe sheet changes. Long term: CSV or YAML steps.
-- No licence file: by default others may not reuse the code. A licence needs the owner's choice.
 - Locators live in the steps sheets; a UI redesign means editing many rows.
 
 **Low**
@@ -135,7 +134,6 @@ reports, if the HTML surefire report is not enough.
 ## Future improvements
 
 **High priority**
-- Choose and add a licence.
 - Reusable components: a `runTestCase` keyword (for example a shared login case) to remove the
   repeated login steps.
 - A locator sheet or page objects so locators are defined once (hybrid framework).
