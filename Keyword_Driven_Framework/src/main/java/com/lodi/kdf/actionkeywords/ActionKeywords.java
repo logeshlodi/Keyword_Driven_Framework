@@ -1,6 +1,21 @@
 package com.lodi.kdf.actionkeywords;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -103,6 +118,66 @@ public class ActionKeywords implements AutoCloseable {
         selectByVisibleText(step);
     }
 
+    /** Waits until the element is shown; for content that appears after a delay. */
+    @Keyword
+    public void waitForVisible(TestStep step) {
+        waiter().until(ExpectedConditions.visibilityOfElementLocated(step.requiredBy()));
+    }
+
+    /** Checks that the element's text contains the Test Data, waiting for it to appear. */
+    @Keyword(aliases = "assertText")
+    public void verifyText(TestStep step) {
+        By by = step.requiredBy();
+        String expected = step.requiredData();
+        try {
+            waiter().until(ExpectedConditions.textToBePresentInElementLocated(by, expected));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            String actual = driver().findElements(by).stream().findFirst().map(WebElement::getText).orElse("<no element>");
+            throw new AssertionError("Expected text containing '" + expected + "' in " + by + " but was '" + actual + "'", e);
+        }
+    }
+
+    /** Checks that the page title equals the Test Data. */
+    @Keyword(aliases = "assertTitle")
+    public void verifyTitle(TestStep step) {
+        String expected = step.requiredData();
+        try {
+            waiter().until(ExpectedConditions.titleIs(expected));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            throw new AssertionError("Expected title '" + expected + "' but was '" + driver().getTitle() + "'", e);
+        }
+    }
+
+    /**
+     * Picks an option in a dropdown built from divs (OrangeHRM 5, React or Angular widgets), where
+     * Selenium's Select class cannot help: click the locator to open it, then click the element
+     * with role="option" whose text is the Test Data.
+     */
+    @Keyword
+    public void selectFromCustomDropdown(TestStep step) {
+        waiter().until(ExpectedConditions.elementToBeClickable(step.requiredBy())).click();
+        By option = By.xpath("//*[@role='option'][normalize-space()=" + xpathLiteral(step.requiredData()) + "]");
+        waiter().until(ExpectedConditions.elementToBeClickable(option)).click();
+    }
+
+    /** Accepts a JavaScript alert; when Test Data is given, checks the alert's text first. */
+    @Keyword
+    public void acceptAlert(TestStep step) {
+        Alert alert = waiter().until(ExpectedConditions.alertIsPresent());
+        String text = alert.getText();
+        alert.accept();
+        if (step.hasData() && !text.equals(step.data())) {
+            throw new AssertionError("Expected alert '" + step.data() + "' but was '" + text + "'");
+        }
+    }
+
+    /** Saves a screenshot named by the Test Data (or the test case ID) under the evidence folder. */
+    @Keyword
+    public void takeScreenshot(TestStep step) {
+        String name = step.hasData() ? step.data() : step.testCaseId() + "-row" + step.rowNumber();
+        saveEvidence(config.evidenceDir(), name);
+    }
+
     /** Quits the browser. Optional: the engine also closes it at the end of a test case. */
     @Keyword(aliases = "closeURL")
     public void closeBrowser(TestStep step) {
@@ -120,6 +195,45 @@ public class ActionKeywords implements AutoCloseable {
     private WebDriverWait waiter() {
         driver();
         return wait;
+    }
+
+    /**
+     * Saves a screenshot and the page source when a browser is open. Called by the runner when a
+     * case fails, so the failure can be understood without running it again.
+     */
+    public List<Path> saveEvidence(Path directory, String name) {
+        if (driver == null) {
+            return List.of();
+        }
+        String safeName = name.replaceAll("[^A-Za-z0-9._-]", "_");
+        List<Path> saved = new ArrayList<>();
+        try {
+            Files.createDirectories(directory);
+            if (driver instanceof TakesScreenshot camera) {
+                Path png = directory.resolve(safeName + ".png");
+                Files.copy(camera.getScreenshotAs(OutputType.FILE).toPath(), png, StandardCopyOption.REPLACE_EXISTING);
+                saved.add(png);
+            }
+            Path html = directory.resolve(safeName + ".html");
+            Files.writeString(html, Optional.ofNullable(driver.getPageSource()).orElse(""), StandardCharsets.UTF_8);
+            saved.add(html);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not save evidence to " + directory, e);
+        } catch (WebDriverException e) {
+            LOG.warn("Could not capture evidence: {}", e.getMessage());
+        }
+        return saved;
+    }
+
+    /** Writes a value as an XPath string literal, even when it contains quotes. */
+    static String xpathLiteral(String value) {
+        if (!value.contains("'")) {
+            return "'" + value + "'";
+        }
+        if (!value.contains("\"")) {
+            return "\"" + value + "\"";
+        }
+        return "concat('" + value.replace("'", "', \"'\", '") + "')";
     }
 
     @Override

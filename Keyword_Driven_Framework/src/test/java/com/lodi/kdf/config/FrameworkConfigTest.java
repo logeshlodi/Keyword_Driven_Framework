@@ -37,7 +37,9 @@ class FrameworkConfigTest {
         assertThat(config.timeout()).isEqualTo(Duration.ofSeconds(10));
         assertThat(config.remoteUrl()).isEmpty();
         assertThat(config.workbook()).isEqualTo(Constants.DEFAULT_WORKBOOK);
-        assertThat(config.sheet()).isEqualTo(Constants.DEFAULT_SHEET);
+        assertThat(config.tags()).isEmpty();
+        assertThat(config.testCaseIds()).isEmpty();
+        assertThat(config.evidenceDir()).isEqualTo(Path.of("target", "evidence"));
     }
 
     @Test
@@ -47,13 +49,15 @@ class FrameworkConfigTest {
                 "kdf.timeoutSeconds", "25",
                 "kdf.remoteUrl", "http://localhost:4444",
                 "kdf.workbook", "data/other.xlsx",
-                "kdf.sheet", "Smoke"), Map.of(), new Properties());
+                "kdf.tags", " Smoke, regression ,",
+                "kdf.testCase", "PRAC_01"), Map.of(), new Properties());
 
         assertThat(config.headless()).isTrue();
         assertThat(config.timeout()).isEqualTo(Duration.ofSeconds(25));
         assertThat(config.remoteUrl()).map(Object::toString).contains("http://localhost:4444");
         assertThat(config.workbook()).isEqualTo(Path.of("data", "other.xlsx"));
-        assertThat(config.sheet()).isEqualTo("Smoke");
+        assertThat(config.tags()).containsExactlyInAnyOrder("smoke", "regression");
+        assertThat(config.testCaseIds()).containsExactly("prac_01");
     }
 
     @Test
@@ -65,6 +69,6 @@ class FrameworkConfigTest {
 
     @Test
     void bundledPropertiesFileLoads() {
-        assertThat(FrameworkConfig.load().sheet()).isNotBlank();
+        assertThat(FrameworkConfig.load().workbook()).exists();
     }
 }

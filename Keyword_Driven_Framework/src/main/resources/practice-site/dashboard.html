@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Practice HRM - Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Practice HRM</h1></header>
+<nav><a href="dashboard.html">Dashboard</a><a href="directory.html">Directory</a><a href="login.html" id="logout">Logout</a></nav>
+<main>
+  <h6>Dashboard</h6>
+  <!-- Appears after a delay, to practise explicit waits (waitForVisible). -->
+  <p id="welcome" class="panel hidden">Welcome back, Admin. You have 3 pending leave requests.</p>
+</main>
+<script>
+  setTimeout(function () { document.getElementById('welcome').classList.remove('hidden'); }, 1500);
+</script>
+</body>
+</html>

@@ -24,12 +24,41 @@ class ExcelUtilitiesTest {
 
     @Test
     void readsTheBundledWorkbook() throws IOException {
-        List<TestStep> steps = ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, Constants.DEFAULT_SHEET);
+        List<TestStep> steps = ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, Constants.PRACTICE_SHEET);
 
         assertThat(steps).isNotEmpty();
         assertThat(steps.getFirst().keyword()).isEqualTo("openBrowser");
         assertThat(steps.getFirst().rowNumber()).isEqualTo(2);
         assertThat(steps).allSatisfy(step -> assertThat(step.keyword()).isNotBlank());
+    }
+
+    @Test
+    void readsTestCasesWithRunFlagAndTags() throws IOException {
+        List<TestCase> cases = ExcelUtilities.readTestCases(Constants.DEFAULT_WORKBOOK);
+
+        TestCase first = cases.getFirst();
+        assertThat(first.id()).isEqualTo("PRAC_01");
+        assertThat(first.run()).isTrue();
+        assertThat(first.tags()).contains("practice", "smoke");
+        assertThat(cases).anySatisfy(testCase -> assertThat(testCase.run()).isFalse());
+    }
+
+    @Test
+    void readsTheStepsOfOneTestCase() throws IOException {
+        TestCase prac02 = new TestCase("PRAC_02", "", Constants.PRACTICE_SHEET, true, java.util.Set.of());
+
+        List<TestStep> steps = ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, prac02);
+
+        assertThat(steps).isNotEmpty().allSatisfy(step -> assertThat(step.testCaseId()).isEqualTo("PRAC_02"));
+        assertThat(steps.getLast().keyword()).isEqualTo("verifyText");
+    }
+
+    @Test
+    void aTestCaseWithoutStepsIsAnError() {
+        TestCase missing = new TestCase("NOPE_99", "", Constants.PRACTICE_SHEET, true, java.util.Set.of());
+
+        assertThatThrownBy(() -> ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, missing))
+                .hasMessageContaining("No steps for NOPE_99");
     }
 
     @Test
