@@ -18,9 +18,11 @@ class KeywordRegistryTest {
     private final KeywordRegistry registry = KeywordRegistry.of(ActionKeywords.class);
 
     @Test
-    void everyKeywordInTheBundledWorkbookExists() throws IOException {
-        for (TestStep step : ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, Constants.DEFAULT_SHEET)) {
-            assertThat(registry.find(step.keyword())).as(step.toString()).isPresent();
+    void everyKeywordInTheRunnableSheetsExists() throws IOException {
+        for (String sheet : new String[] {Constants.PRACTICE_SHEET, Constants.LIVE_SHEET}) {
+            for (TestStep step : ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, sheet)) {
+                assertThat(registry.find(step.keyword())).as(sheet + " " + step).isPresent();
+            }
         }
     }
 

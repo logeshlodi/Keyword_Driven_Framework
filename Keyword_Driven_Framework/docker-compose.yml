@@ -1,0 +1,31 @@
+# Selenium Grid for local practice and CI. Pick one browser at a time:
+#   docker compose --profile chrome up -d
+#   ./mvnw verify -Pui -Dkdf.remoteUrl=http://localhost:4444 -Dkdf.headless=true
+#   docker compose --profile chrome down
+# Live view of the browser (password: secret): http://localhost:7900
+#
+# network_mode host lets the browser in the container open the practice site, which the
+# tests start on 127.0.0.1. Host networking works on Linux; on Docker Desktop (Windows, macOS)
+# turn on "Enable host networking" in Settings > Resources > Network.
+services:
+  chrome:
+    image: selenium/standalone-chrome:latest
+    profiles: [chrome]
+    network_mode: host
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: "2"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+  firefox:
+    image: selenium/standalone-firefox:latest
+    profiles: [firefox]
+    network_mode: host
+    shm_size: 2gb
+    environment:
+      SE_NODE_MAX_SESSIONS: "2"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+  edge:
+    image: selenium/standalone-edge:latest
+    profiles: [edge]
+    network_mode: host
+    shm_size: 2gb

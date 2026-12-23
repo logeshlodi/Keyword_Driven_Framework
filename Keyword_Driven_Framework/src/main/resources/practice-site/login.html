@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Practice HRM - Login</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Practice HRM</h1></header>
+<main>
+  <h5>Login</h5>
+  <form id="login-form" autocomplete="off">
+    <label for="username">Username</label>
+    <input id="username" name="username" placeholder="Username">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Password">
+    <p><button type="submit" class="login-button">Login</button></p>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+</main>
+<script>
+  // Demo credentials only, the same public ones OrangeHRM's demo uses.
+  document.getElementById('login-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var user = document.getElementById('username').value;
+    var password = document.getElementById('password').value;
+    if (user === 'Admin' && password === 'admin123') {
+      sessionStorage.setItem('user', user);
+      window.location.href = 'dashboard.html';
+    } else {
+      document.getElementById('error').textContent = 'Invalid credentials';
+    }
+  });
+</script>
+</body>
+</html>

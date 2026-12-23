@@ -7,11 +7,14 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.lodi.kdf.constants.Constants;
 
@@ -35,7 +38,9 @@ public final class FrameworkConfig {
     public static final String TIMEOUT_SECONDS = "kdf.timeoutSeconds";
     public static final String REMOTE_URL = "kdf.remoteUrl";
     public static final String WORKBOOK = "kdf.workbook";
-    public static final String SHEET = "kdf.sheet";
+    public static final String TAGS = "kdf.tags";
+    public static final String TEST_CASE = "kdf.testCase";
+    public static final String EVIDENCE_DIR = "kdf.evidenceDir";
 
     private final Map<String, String> systemProperties;
     private final Map<String, String> environment;
@@ -110,7 +115,29 @@ public final class FrameworkConfig {
         return get(WORKBOOK).map(Path::of).orElse(Constants.DEFAULT_WORKBOOK);
     }
 
-    public String sheet() {
-        return get(SHEET).orElse(Constants.DEFAULT_SHEET);
+    /**
+     * Tags to run, for example {@code -Dkdf.tags=smoke}; a case runs when it has any of them.
+     * Empty means every case whose Run column is Y.
+     */
+    public Set<String> tags() {
+        return list(TAGS);
+    }
+
+    /** Test case IDs to run, for example {@code -Dkdf.testCase=PRAC_03}; empty means all. */
+    public Set<String> testCaseIds() {
+        return list(TEST_CASE);
+    }
+
+    /** Where screenshots and page sources of failed cases go. */
+    public Path evidenceDir() {
+        return get(EVIDENCE_DIR).map(Path::of).orElse(Path.of("target", "evidence"));
+    }
+
+    private Set<String> list(String key) {
+        return get(key).map(value -> Arrays.stream(value.split(","))
+                .map(item -> item.trim().toLowerCase(Locale.ROOT))
+                .filter(item -> !item.isEmpty())
+                .collect(Collectors.toUnmodifiableSet()))
+                .orElse(Set.of());
     }
 }

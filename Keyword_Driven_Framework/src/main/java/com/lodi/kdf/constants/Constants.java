@@ -16,7 +16,16 @@ public final class Constants {
 
     /** Built with {@link Path#of} so the same value works on Windows, macOS and Linux. */
     public static final Path DEFAULT_WORKBOOK = Path.of("src", "test", "resources", "TestDataCore.xlsx");
-    public static final String DEFAULT_SHEET = "OrangeHRM";
+    /** Lists every test case, the sheet that holds its steps, Run (Y/N) and tags. */
+    public static final String TEST_CASES_SHEET = "TestCases";
+    /** Local practice site steps; runs offline. */
+    public static final String PRACTICE_SHEET = "PracticeHRM";
+    /** OrangeHRM 5 public demo steps; needs the internet. */
+    public static final String LIVE_SHEET = "OrangeHRM";
+    /** The first layout (no Locator column), kept to show how the framework grew. */
+    public static final String LEGACY_SHEET = "Legacy_v1";
+    /** Documents each keyword; the Action Keyword dropdowns read their list from here. */
+    public static final String KEYWORDS_SHEET = "Keywords";
 
     // Columns of a steps sheet (A = 0).
     public static final int TEST_CASE_ID_COLUMN = 0;
