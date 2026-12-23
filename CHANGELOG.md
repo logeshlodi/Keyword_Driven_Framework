@@ -1,5 +1,10 @@
 # Changelog
 
+## Project folder flattened (December 2026)
+
+- The project files moved from the `Keyword_Driven_Framework/` subfolder to the repository root, so a clone opens
+  straight into the project. CI, Dependabot, ignore rules and docs now use root paths.
+
 ## 2.0.0 (December 2026): modernization
 
 ### Phase 1: foundation

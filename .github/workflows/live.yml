@@ -14,9 +14,6 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Keyword_Driven_Framework
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -32,6 +29,6 @@ jobs:
         with:
           name: live-orangehrm
           path: |
-            Keyword_Driven_Framework/target/surefire-reports
-            Keyword_Driven_Framework/target/evidence
+            target/surefire-reports
+            target/evidence
           if-no-files-found: ignore

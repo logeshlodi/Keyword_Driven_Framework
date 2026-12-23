@@ -4,13 +4,13 @@
 
 1. Install Java 25 (Temurin, Oracle or your vendor). Check: `java -version`.
 2. Clone: `git clone https://github.com/logeshlodi/Keyword_Driven_Framework.git`
-3. `cd Keyword_Driven_Framework/Keyword_Driven_Framework`
+3. `cd Keyword_Driven_Framework`
 4. `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and libraries.
 5. `./mvnw verify -Pui` opens Chrome and runs the practice cases.
 
 ## IDE configuration
 
-**IntelliJ IDEA.** File > Open > select `Keyword_Driven_Framework/pom.xml` > Open as Project.
+**IntelliJ IDEA.** File > Open > select `pom.xml` > Open as Project.
 Set the Project SDK to 25 (File > Project Structure). Run a suite with the green arrow next to
 `PracticeSiteSuiteTest`; JUnit tags are ignored in the IDE, so the browser opens. Run
 `Engine.main` for the driver script.

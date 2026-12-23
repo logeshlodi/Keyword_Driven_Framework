@@ -4,7 +4,7 @@ This is a personal learning repository, but suggestions and fixes are welcome.
 
 1. Open an issue first for anything larger than a typo, so we agree on the approach.
 2. Fork, then create a branch from `main`.
-3. In `Keyword_Driven_Framework/`, run `./mvnw verify` (must pass) and, for keyword or sheet
+3. From the repository root, run `./mvnw verify` (must pass) and, for keyword or sheet
    changes, `./mvnw verify -Pui`.
 4. New keyword: `@Keyword` method in `ActionKeywords` taking one `TestStep`, a row in the
    Keywords sheet, and a practice-site step that uses it.
