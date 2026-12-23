@@ -1,63 +1,197 @@
 # Keyword_Driven_Framework
 
-A learning project for the **keyword-driven** test automation pattern: test steps live in an
-Excel workbook, and a small engine turns each row's *Action Keyword* into a Java method call
-(Selenium WebDriver does the browser work).
+[![CI](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml)
+[![Live OrangeHRM demo](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
+![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Modernization in progress: Java 25, Selenium 4.55, Apache POI 6, a local practice site and
-> CI are done. The full guide, interview prep and validation report come in the next pull request.
+A learning project for the **keyword-driven** test automation pattern. Test steps live in an
+Excel workbook; a small engine reads each row and calls the Java method named in its
+*Action Keyword* column; Selenium WebDriver does the browser work.
 
-## Quick start
+It started in 2022 as a 5-class Eclipse project and was modernized in December 2026 to current
+Java, Selenium and CI practice while keeping the original idea and class names.
 
-```bash
-cd Keyword_Driven_Framework
-./mvnw verify                       # unit tests and workbook checks (no browser, about 10 s)
-./mvnw verify -Pui                  # every practice test case in Chrome, one JUnit test each
-./mvnw verify -Pui -Dkdf.headless=true -Dkdf.browser=firefox
-./mvnw verify -Pui,parallel -Dkdf.threads=2   # two browsers at a time
-./mvnw verify -Pui -Dkdf.tags=smoke           # only cases tagged smoke
-./mvnw compile exec:java -Dkdf.tags=practice  # the driver script (Engine.main) with a summary
-./mvnw verify -Plive                # the OrangeHRM 5 public demo (needs the internet)
+## Learning objectives
+
+After working through this repository you can explain and build:
+
+1. What keyword-driven testing is, and how it differs from data-driven and BDD.
+2. How to read test steps from Excel with Apache POI, safely and on every OS.
+3. How an engine maps a keyword to a method with Java reflection (and why that beats if/else).
+4. How to turn a sheet cell such as `css=button[type='submit']` into a Selenium locator.
+5. Explicit waits, native and custom dropdowns, alerts, screenshots on failure.
+6. Configuration without code changes: browser, headless, Selenium Grid, tags.
+7. Test isolation and parallel runs (one browser per test case).
+8. CI on several browsers and operating systems, and a scheduled suite against a public demo.
+
+## Technology stack
+
+| Area | Choice |
+|---|---|
+| Language | Java 25 (LTS) |
+| Build | Maven 3.10.3 through the Maven wrapper |
+| Browser automation | Selenium 4.55.0 with Selenium Manager (no driver downloads by hand) |
+| Excel | Apache POI 6.0.1 (`poi-ooxml`) |
+| Tests and runners | JUnit 6.1.3, AssertJ 3.27.7 |
+| Logging | SLF4J 2.0.20 (slf4j-simple); POI's Log4j API routed to SLF4J |
+| Grid | Selenium Grid 4 in Docker (`docker-compose.yml`) |
+| CI | GitHub Actions: Ubuntu and Windows; Chrome, Firefox, Edge; Grid; weekly live run |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    TC[TestCases sheet<br/>Run Y/N, tags] --> R[TestCaseRunner]
+    S[Steps sheet<br/>PracticeHRM / OrangeHRM] --> X[ExcelUtilities]
+    X --> R
+    R -->|"${baseUrl}, ${env:NAME}"| V[Variables]
+    R --> E[Engine]
+    E --> K[KeywordRegistry<br/>@Keyword methods]
+    K --> A[ActionKeywords]
+    A --> L[Locators]
+    A --> B[BrowserFactory]
+    B --> W[(Chrome / Firefox / Edge<br/>local or Selenium Grid)]
+    C[FrameworkConfig<br/>-D, env, kdf.properties] --> R
+    C --> B
 ```
 
-On Windows use `mvnw.cmd` instead of `./mvnw`. Java 25 is required; the wrapper downloads
-Maven 3.10.3 and Selenium Manager downloads the browser drivers.
+One test case = one browser. `TestCaseRunner` reads the case's rows, replaces placeholders,
+and hands them to `Engine`, which asks `KeywordRegistry` for the method behind each keyword
+and calls it on a fresh `ActionKeywords`. On failure the runner saves a screenshot and the page
+source. More in [docs/architecture.md](docs/architecture.md).
+
+## Folder structure
+
+```
+.
+├── .github/                    CI, live workflow, Dependabot, templates, CODEOWNERS
+├── docs/                       Guide, interview prep, enterprise notes, validation report
+└── Keyword_Driven_Framework/   The Maven project
+    ├── docker-compose.yml      Selenium Grid (chrome, firefox, edge profiles)
+    ├── mvnw, mvnw.cmd, .mvn/   Maven wrapper
+    ├── pom.xml
+    └── src
+        ├── main/java/com/lodi/kdf
+        │   ├── actionkeywords/   ActionKeywords (the keyword library), @Keyword
+        │   ├── config/           FrameworkConfig
+        │   ├── constants/        Constants (columns, sheet names, locator types)
+        │   ├── driver/           BrowserFactory, BrowserType
+        │   ├── executionengine/  Engine, KeywordRegistry, TestCaseRunner, StepFailedException
+        │   ├── practice/         PracticeSite (local web server)
+        │   └── utilities/        ExcelUtilities, Locators, TestStep, TestCase, Variables
+        ├── main/resources        kdf.properties, simplelogger.properties, practice-site/
+        ├── test/java/com/lodi/kdf  Unit tests, WorkbookTest, suites/ (browser suites)
+        └── test/resources        TestDataCore.xlsx, junit-platform.properties
+```
+
+## Prerequisites
+
+- Java 25 (for example [Eclipse Temurin](https://adoptium.net/)); `java -version` should say 25.
+- A browser: Chrome, Firefox or Edge. Selenium Manager downloads the matching driver.
+- Optional: Docker, for Selenium Grid. Excel or LibreOffice, to edit the workbook.
+
+Maven itself is not needed: `./mvnw` downloads Maven 3.10.3 on first use.
+
+## Running
+
+All commands run from the `Keyword_Driven_Framework` folder. On Windows use `mvnw.cmd`.
+
+| Goal | Command |
+|---|---|
+| Unit tests and workbook checks (no browser) | `./mvnw verify` |
+| Every practice test case in Chrome | `./mvnw verify -Pui` |
+| Headless, another browser | `./mvnw verify -Pui -Dkdf.headless=true -Dkdf.browser=firefox` |
+| Only cases tagged smoke | `./mvnw verify -Pui -Dkdf.tags=smoke` |
+| One case | `./mvnw verify -Pui -Dkdf.testCase=PRAC_03` |
+| Two browsers at a time | `./mvnw verify -Pui,parallel -Dkdf.threads=2` |
+| The OrangeHRM 5 public demo | `./mvnw verify -Plive` |
+| Driver script with a summary (`Engine.main`) | `./mvnw compile exec:java -Dkdf.tags=practice` |
+| One unit test class | `./mvnw test -Dtest=LocatorsTest` |
+| Practice site by hand | `./mvnw compile exec:java -Dexec.mainClass=com.lodi.kdf.practice.PracticeSite` then open http://127.0.0.1:8080/login.html (Admin / admin123) |
 
 Selenium Grid in Docker:
 
 ```bash
-docker compose --profile chrome up -d
+docker compose --profile chrome up -d          # or firefox, edge
 ./mvnw verify -Pui -Dkdf.remoteUrl=http://localhost:4444 -Dkdf.headless=true
 docker compose --profile chrome down
 ```
 
-To click through the practice site yourself:
-`./mvnw compile exec:java -Dexec.mainClass=com.lodi.kdf.practice.PracticeSite`, then open
-http://127.0.0.1:8080/login.html (user `Admin`, password `admin123`).
+## Reports
 
-## How it works
+- JUnit XML and text reports: `target/surefire-reports/` (one entry per test case, by name).
+- HTML report: `./mvnw surefire-report:report-only` writes `target/reports/surefire.html`.
+- Failure evidence: `target/evidence/<TestCaseID>.png` and `.html`; the `takeScreenshot` keyword
+  writes there too. CI uploads both folders as build artifacts.
 
-The workbook `src/test/resources/TestDataCore.xlsx` has five sheets:
+## Configuration
+
+Every setting can come from a `-D` system property, an environment variable (upper case,
+dots as underscores) or `src/main/resources/kdf.properties`, in that order.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `kdf.browser` | (sheet) | Overrides the `openBrowser` step: chrome, firefox, edge |
+| `kdf.headless` | false | Run without a window |
+| `kdf.timeoutSeconds` | 10 | Explicit wait timeout |
+| `kdf.remoteUrl` | (local) | Selenium Grid or cloud URL |
+| `kdf.workbook` | `src/test/resources/TestDataCore.xlsx` | Workbook to run |
+| `kdf.tags` | (all) | Comma-separated tags; a case runs if it has any |
+| `kdf.testCase` | (all) | Comma-separated test case IDs |
+| `kdf.evidenceDir` | `target/evidence` | Screenshots and page sources |
+| `kdf.threads` | 3 | Browsers at a time with `-Pparallel` |
+
+Secrets: write `${env:MY_PASSWORD}` in the Test Data column and set the environment variable
+(a GitHub Actions secret in CI). Never commit a real password to the workbook. The demo
+credentials `Admin` / `admin123` are public and used only for practice sites.
+
+## The workbook
+
+`src/test/resources/TestDataCore.xlsx`:
 
 | Sheet | Purpose |
 |---|---|
-| TestCases | One row per test case: ID, description, steps sheet, Run (Y/N), tags |
-| PracticeHRM | Steps for the local Practice HRM site (runs offline, used in CI) |
-| OrangeHRM | Steps for the OrangeHRM 5 public demo (live) |
-| Keywords | Every keyword with what it needs; the Action Keyword dropdowns read from it |
-| Legacy_v1 | The first layout, kept to show how the framework grew |
+| TestCases | Test Case ID, Description, Steps Sheet, Run (Y/N), Tags |
+| PracticeHRM | Steps for the local Practice HRM site (offline; runs in CI on every PR) |
+| OrangeHRM | Steps for the OrangeHRM 5 public demo (weekly CI run) |
+| Keywords | Every keyword, what it needs and does; the Action Keyword dropdowns read from it |
+| Legacy_v1 | The 2022 layout without a Locator column, kept to show how the framework grew |
 
-A steps sheet has these columns:
+Steps sheet columns: Test Case ID, Test Case Name, Step Description, Locator (`type=value` or
+`NA`), Action Keyword, Test Data. Locator types: `id`, `name`, `xpath`, `css`/`cssSelector`,
+`class`/`className`, `link`/`linkText`, `partialLinkText`, `tag`/`tagName`.
 
-| Column in the sheet | Meaning |
-|---|---|
-| Test Case ID, Test Case Name, Step Description | For people reading the sheet |
-| Locator | `type=value`, for example `id=username`, `css=button[type='submit']`, or `NA` |
-| Action Keyword | Name of a `@Keyword` method in `ActionKeywords` |
-| Test Data | Value the keyword uses (browser, URL, text), or `NA`. `${baseUrl}` is the practice site; `${env:NAME}` reads an environment variable |
+Adding a test case: add a TestCases row, add its steps with the same ID to a steps sheet, run
+`./mvnw verify` (WorkbookTest checks keywords and locators in seconds), then `-Pui`.
 
-`TestCaseRunner` picks the TestCases rows to run and gives each its own browser. `Engine` runs
-the rows with `ExcelUtilities`, `KeywordRegistry` finds the matching
-`@Keyword` method by reflection, and `ActionKeywords` performs it with Selenium.
+Adding a keyword: add a public method `void name(TestStep step)` with `@Keyword` to
+`ActionKeywords`, add a row to the Keywords sheet (WorkbookTest fails until you do), and use it.
 
-When a case fails, its screenshot and page source are saved in `target/evidence`.
+## Learning roadmap
+
+[docs/learning-roadmap.md](docs/learning-roadmap.md) walks through the code in 12 steps, from
+reading one Excel row to running on Selenium Grid in CI.
+
+## Interview preparation
+
+[docs/interview-prep/](docs/interview-prep/README.md): beginner, intermediate and advanced
+questions with answers, real scenarios, common mistakes and trade-offs for each topic.
+
+## More documentation
+
+- [Architecture and design patterns](docs/architecture.md)
+- [Enterprise perspective](docs/enterprise-notes.md): when to use this approach, and when not
+- [Setup, IDEs and troubleshooting](docs/setup-and-troubleshooting.md)
+- [Migration notes from the 2022 version](docs/migration-notes.md)
+- [Validation report](docs/validation-report.md)
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+
+## Future enhancements
+
+See the "Future improvements" section of the [validation report](docs/validation-report.md#future-improvements).
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2022-2026 Logesh V.

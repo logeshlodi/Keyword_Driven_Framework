@@ -14,6 +14,14 @@
     </description>
     <url>https://github.com/logeshlodi/Keyword_Driven_Framework</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <properties>
         <!-- One Java version for compiler, enforcer and CI (see .github/workflows/ci.yml). -->
         <java.version>25</java.version>
@@ -104,6 +112,16 @@
     </dependencies>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <!-- ./mvnw surefire-report:report-only writes target/reports/surefire.html -->
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-report-plugin</artifactId>
+                    <version>${surefire.plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
