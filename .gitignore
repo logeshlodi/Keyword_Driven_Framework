@@ -1,0 +1,22 @@
+# Build output
+target/
+
+# IDE files (Eclipse: File > Import > Existing Maven Projects; IntelliJ: open pom.xml)
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Excel lock files while a workbook is open
+~$*.xlsx
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Run output
+screenshots/
+*.log
