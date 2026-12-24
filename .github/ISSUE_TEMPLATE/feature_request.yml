@@ -1,0 +1,10 @@
+name: Feature or learning topic
+description: Suggest a keyword, example or topic to add
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like added, and why
+    validations:
+      required: true

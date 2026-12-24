@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Practice HRM - Directory</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Practice HRM</h1></header>
+<nav><a href="dashboard.html">Dashboard</a><a href="directory.html">Directory</a><a href="login.html">Logout</a></nav>
+<main>
+  <h6>Directory</h6>
+  <div class="panel">
+    <div class="filters">
+      <div>
+        <!-- A native <select>: Selenium's Select class works here (keyword selectByVisibleText). -->
+        <label for="job-title">Job Title</label>
+        <select id="job-title" name="jobTitle">
+          <option value="">-- Select --</option>
+          <option>QA Lead</option>
+          <option>QA Engineer</option>
+          <option>Software Engineer</option>
+          <option>HR Manager</option>
+        </select>
+      </div>
+      <div>
+        <!-- A custom dropdown built from divs, like OrangeHRM 5: Select does NOT work here,
+             so the keyword selectFromCustomDropdown clicks it open and clicks the option. -->
+        <label id="location-label">Location</label>
+        <div id="location" class="custom-select" role="combobox" aria-labelledby="location-label">
+          <div class="custom-select-text" tabindex="0">-- Select --</div>
+          <div class="custom-select-options" role="listbox">
+            <div class="custom-select-option" role="option">Chennai</div>
+            <div class="custom-select-option" role="option">Bengaluru</div>
+            <div class="custom-select-option" role="option">Remote</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button type="button" id="search">Search</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+    <p id="record-count"></p>
+    <table id="results">
+      <thead><tr><th>Name</th><th>Job Title</th><th>Location</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script>
+  // Made-up people for practice.
+  var employees = [
+    { name: 'Priya Raman', job: 'QA Lead', location: 'Chennai' },
+    { name: 'Arun Kumar', job: 'QA Lead', location: 'Remote' },
+    { name: 'Meera Iyer', job: 'QA Engineer', location: 'Bengaluru' },
+    { name: 'Karthik S', job: 'Software Engineer', location: 'Chennai' },
+    { name: 'Divya Nair', job: 'Software Engineer', location: 'Bengaluru' },
+    { name: 'Rahul Das', job: 'HR Manager', location: 'Chennai' }
+  ];
+  var selectedLocation = ''; // not "location": a global with that name would navigate the page
+  var dropdown = document.getElementById('location');
+  var dropdownText = dropdown.querySelector('.custom-select-text');
+
+  dropdownText.addEventListener('click', function () { dropdown.classList.toggle('open'); });
+  dropdown.querySelectorAll('[role=option]').forEach(function (option) {
+    option.addEventListener('click', function () {
+      selectedLocation = option.textContent.trim();
+      dropdownText.textContent = selectedLocation;
+      dropdown.classList.remove('open');
+    });
+  });
+
+  function show(rows) {
+    var body = document.querySelector('#results tbody');
+    body.innerHTML = '';
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      [row.name, row.job, row.location].forEach(function (value) {
+        var td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    document.getElementById('record-count').textContent =
+        '(' + rows.length + ') ' + (rows.length === 1 ? 'Record' : 'Records') + ' Found';
+  }
+
+  document.getElementById('search').addEventListener('click', function () {
+    var job = document.getElementById('job-title').value;
+    // A short delay, like a real server call, so the sheet must wait for the result.
+    setTimeout(function () {
+      show(employees.filter(function (e) {
+        return (!job || e.job === job) && (!selectedLocation || e.location === selectedLocation);
+      }));
+    }, 500);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    document.getElementById('job-title').value = '';
+    selectedLocation = '';
+    dropdownText.textContent = '-- Select --';
+    alert('Filters cleared');
+    show(employees);
+  });
+
+  show(employees);
+</script>
+</body>
+</html>

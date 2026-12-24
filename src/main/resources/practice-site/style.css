@@ -1,0 +1,21 @@
+/* Practice HRM: a small, offline stand-in for OrangeHRM used by the keyword-driven examples. */
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #f6f6f9; }
+header { background: #ff7b1d; color: #fff; padding: 12px 24px; }
+main { padding: 24px; max-width: 900px; }
+nav { background: #fff; padding: 12px 24px; border-bottom: 1px solid #ddd; }
+nav a { margin-right: 16px; }
+form, .panel { background: #fff; padding: 16px; border-radius: 8px; max-width: 760px; }
+label { display: block; margin: 8px 0 4px; }
+input, select, button { font-size: 1rem; padding: 6px 8px; }
+button { cursor: pointer; }
+.error { color: #b00020; margin-top: 8px; }
+.filters { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.custom-select { position: relative; width: 200px; }
+.custom-select-text { border: 1px solid #999; padding: 6px 8px; background: #fff; cursor: pointer; }
+.custom-select-options { display: none; position: absolute; width: 100%; background: #fff; border: 1px solid #999; z-index: 1; }
+.custom-select.open .custom-select-options { display: block; }
+.custom-select-option { padding: 6px 8px; cursor: pointer; }
+.custom-select-option:hover { background: #ffe3cf; }
+table { border-collapse: collapse; margin-top: 16px; width: 100%; background: #fff; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+.hidden { display: none; }
