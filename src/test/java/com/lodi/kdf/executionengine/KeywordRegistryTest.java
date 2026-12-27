@@ -19,7 +19,7 @@ class KeywordRegistryTest {
 
     @Test
     void everyKeywordInTheRunnableSheetsExists() throws IOException {
-        for (String sheet : new String[] {Constants.PRACTICE_SHEET, Constants.LIVE_SHEET}) {
+        for (String sheet : Constants.RUNNABLE_SHEETS) {
             for (TestStep step : ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, sheet)) {
                 assertThat(registry.find(step.keyword())).as(sheet + " " + step).isPresent();
             }

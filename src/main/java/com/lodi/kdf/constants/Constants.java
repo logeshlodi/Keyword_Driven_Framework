@@ -22,6 +22,13 @@ public final class Constants {
     public static final String PRACTICE_SHEET = "PracticeHRM";
     /** OrangeHRM 5 public demo steps; needs the internet. */
     public static final String LIVE_SHEET = "OrangeHRM";
+    /**
+     * Demo Web Shop (Tricentis) public demo steps; needs the internet. Added in Dec 2026 for the
+     * live twin of PRAC_03, because OrangeHRM 5 has no native {@code <select>} left to practise on.
+     */
+    public static final String DEMO_SHOP_SHEET = "DemoWebShop";
+    /** Every sheet whose rows the runner executes (Legacy_v1 is history only). */
+    public static final List<String> RUNNABLE_SHEETS = List.of(PRACTICE_SHEET, LIVE_SHEET, DEMO_SHOP_SHEET);
     /** The first layout (no Locator column), kept to show how the framework grew. */
     public static final String LEGACY_SHEET = "Legacy_v1";
     /** Documents each keyword; the Action Keyword dropdowns read their list from here. */

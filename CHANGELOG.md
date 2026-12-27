@@ -1,5 +1,16 @@
 # Changelog
 
+## Every case runs live (December 2026)
+
+- The live run had one case (LIVE_01); PRAC_01 to PRAC_04 ran only on the local Practice HRM site.
+  Each now has a live twin: LIVE_02 (login), LIVE_03 (wrong password) and LIVE_05 (custom
+  Location dropdown and Reset) on the OrangeHRM 5 demo; LIVE_04 (native select search) on
+  Tricentis' Demo Web Shop, new sheet `DemoWebShop`, because OrangeHRM 5 has no native select;
+  LIVE_05's alert on the-internet.herokuapp.com, because OrangeHRM has no JavaScript alerts.
+- `WorkbookTest.everyPracticeCaseHasALiveTwin` keeps every practice case paired with a live one.
+- `live.yml` ("Live demo sites") also runs on pull requests that change the workbook, keywords or
+  engine (not a required check) and lists each case's result in the job summary.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `Keyword_Driven_Framework/` subfolder to the repository root, so a clone opens

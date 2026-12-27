@@ -26,8 +26,10 @@ Java). Open the repository folder; the Testing panel lists the JUnit tests.
 
 `.github/workflows/ci.yml` runs on every push to main and every pull request:
 `verify` (Ubuntu, Windows), `ui` (Chrome and Firefox on Ubuntu, Edge on Windows, two cases at a
-time) and `grid` (Chrome and Firefox in Docker). `.github/workflows/live.yml` runs the OrangeHRM
-demo every Monday at 03:30 UTC and from the Actions tab (Run workflow). Reports and evidence are
+time) and `grid` (Chrome and Firefox in Docker). `.github/workflows/live.yml` runs every live
+case (LIVE_01 to LIVE_05: the OrangeHRM 5 demo, Demo Web Shop and the-internet) every Monday at
+03:30 UTC, from the Actions tab (Run workflow), and on pull requests that change the workbook,
+the keywords or the engine. It is not a required check, and its job summary lists each case's result. Reports and evidence are
 attached to each run as artifacts.
 
 ## Docker
@@ -46,7 +48,7 @@ browser can open the practice site on 127.0.0.1. On Docker Desktop turn on host 
 | `Unknown locator type` / `type=value` | Locator cell is not `type=value`. See the supported types in the README. |
 | `className takes a single class name` | Use `css=.my-class` for a dotted or compound class. |
 | `Expected text containing ...` | The page differs from the sheet. Open `target/evidence/<ID>.png` and `.html`. |
-| `TimeoutException` on the live suite | The public demo is slow or changed. Rerun with `-Dkdf.timeoutSeconds=30`, then compare the page with the OrangeHRM sheet's locators. |
+| `TimeoutException` on the live suite | The public demo is slow or changed. Rerun with `-Dkdf.timeoutSeconds=30`, then compare the page with the locators in the case's steps sheet (OrangeHRM or DemoWebShop). |
 | Excel says the file is locked | Close the workbook in Excel before a run; `~$TestDataCore.xlsx` is Excel's lock file (ignored by Git). |
 | Grid run cannot open the practice site | The browser container must use host networking (see Docker above). |
 | Parallel run opens more browsers than expected | Use `-Pparallel -Dkdf.threads=N`; the profile sets the JUnit pool size. |

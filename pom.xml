@@ -200,7 +200,7 @@
             </properties>
         </profile>
         <profile>
-            <!-- Browser suite against the public OrangeHRM demo (needs the internet). -->
+            <!-- Browser suite against the public demo sites: OrangeHRM, Demo Web Shop, the-internet (needs the internet). -->
             <id>live</id>
             <properties>
                 <test.groups>live</test.groups>

@@ -46,7 +46,7 @@ which spreadsheets express badly; teams that want tests reviewed in pull request
 - Cost: screenshots take space; keep them for failures (and explicit `takeScreenshot` steps) only.
 
 ### Practice site and live suite
-- Why: pull requests should fail only for our changes. The public demo runs weekly as a health check of the real-world sheet.
+- Why: pull requests should fail only for our changes. The public demos run weekly, on demand and on pull requests that touch the sheets or keywords (not a required check), as a health check of the real-world sheets. Every local case has a live twin, so a lesson that only works on our own page is noticed.
 
 ## Hybrid frameworks
 

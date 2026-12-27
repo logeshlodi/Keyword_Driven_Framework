@@ -14,9 +14,14 @@ import com.lodi.kdf.executionengine.TestCaseRunner;
 import com.lodi.kdf.utilities.TestCase;
 
 /**
- * Runs the rows tagged {@code live} against the public OrangeHRM 5 demo. It needs the internet,
- * and the demo can be slow or change, so it runs on demand ({@code ./mvnw verify -Plive}) and
- * weekly in CI, not on every pull request.
+ * Runs the rows tagged {@code live} against public demo sites: the OrangeHRM 5 demo, Tricentis'
+ * Demo Web Shop and the-internet.herokuapp.com. It needs the internet, and the demos can be slow
+ * or change, so it runs on demand ({@code ./mvnw verify -Plive}), weekly, and on pull requests
+ * that change the workbook or the keywords, not as a blocking check.
+ *
+ * <p>Dec 2026: this suite ran only LIVE_01 while PRAC_01 to PRAC_04 ran only on the local site.
+ * Each practice case now has a live twin (LIVE_02 to LIVE_05) that teaches the same keywords on
+ * a real page; {@code WorkbookTest.everyPracticeCaseHasALiveTwin} keeps it that way.
  */
 @Tag("live")
 class LiveSiteSuiteTest {
