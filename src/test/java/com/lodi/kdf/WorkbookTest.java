@@ -52,10 +52,29 @@ class WorkbookTest {
         Set<String> ids = new HashSet<>();
         ExcelUtilities.readTestCases(Constants.DEFAULT_WORKBOOK).forEach(testCase -> ids.add(testCase.id()));
 
-        for (String sheet : List.of(Constants.PRACTICE_SHEET, Constants.LIVE_SHEET)) {
+        for (String sheet : Constants.RUNNABLE_SHEETS) {
             for (TestStep step : ExcelUtilities.readSteps(Constants.DEFAULT_WORKBOOK, sheet)) {
                 assertThat(ids).as(sheet + " " + step).contains(step.testCaseId());
             }
+        }
+    }
+
+    /**
+     * Dec 2026: the practice cases ran only against the local site, so nothing showed whether
+     * their lessons still worked on a real one. Each one now has a live case whose Description
+     * says "live twin of PRAC_nn"; this check keeps it that way when a practice case is added.
+     */
+    @Test
+    void everyPracticeCaseHasALiveTwin() throws IOException {
+        List<TestCase> cases = ExcelUtilities.readTestCases(Constants.DEFAULT_WORKBOOK);
+        List<TestCase> live = cases.stream().filter(TestCase::run).filter(c -> c.tags().contains("live")).toList();
+
+        for (TestCase practice : cases) {
+            if (!practice.run() || !practice.tags().contains("practice")) {
+                continue; // a case switched off with Run = N runs nowhere, on purpose
+            }
+            assertThat(live).as("live twin of " + practice.id())
+                    .anySatisfy(twin -> assertThat(twin.description()).contains("live twin of " + practice.id()));
         }
     }
 
