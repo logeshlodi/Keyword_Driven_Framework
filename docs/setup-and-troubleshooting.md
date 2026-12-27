@@ -3,8 +3,8 @@
 ## Step-by-step setup
 
 1. Install Java 25 (Temurin, Oracle or your vendor). Check: `java -version`.
-2. Clone: `git clone https://github.com/logeshlodi/Keyword_Driven_Framework.git`
-3. `cd Keyword_Driven_Framework`
+2. Clone: `git clone https://github.com/logeshlodi/project-keyword-driven-selenium.git`
+3. `cd project-keyword-driven-selenium`
 4. `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and libraries.
 5. `./mvnw verify -Pui` opens Chrome and runs the practice cases.
 
@@ -16,7 +16,7 @@ Set the Project SDK to 25 (File > Project Structure). Run a suite with the green
 `Engine.main` for the driver script.
 
 **Eclipse.** File > Import > Maven > Existing Maven Projects > select the
-`Keyword_Driven_Framework` folder. Eclipse 2025-09 or newer supports Java 25. The old
+`project-keyword-driven-selenium` folder. Eclipse 2025-09 or newer supports Java 25. The old
 `.classpath` and `.settings` files were removed because they pinned Java 1.8; m2e creates them.
 
 **VS Code.** Install the recommended extensions (`.vscode/extensions.json`: Extension Pack for

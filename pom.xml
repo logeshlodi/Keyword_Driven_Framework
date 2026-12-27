@@ -12,7 +12,7 @@
         Learning repository: a keyword-driven Selenium framework where test steps live in an
         Excel workbook and the engine maps each keyword to a Java method by reflection.
     </description>
-    <url>https://github.com/logeshlodi/Keyword_Driven_Framework</url>
+    <url>https://github.com/logeshlodi/project-keyword-driven-selenium</url>
 
     <licenses>
         <license>

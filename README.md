@@ -1,7 +1,7 @@
-# Keyword_Driven_Framework
+# project-keyword-driven-selenium
 
-[![CI](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml)
-[![Live demo sites](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
+[![CI](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/ci.yml)
+[![Live demo sites](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/live.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -95,7 +95,7 @@ Maven itself is not needed: `./mvnw` downloads Maven 3.10.3 on first use.
 
 ## Running
 
-All commands run from the `Keyword_Driven_Framework` folder. On Windows use `mvnw.cmd`.
+All commands run from the `project-keyword-driven-selenium` folder. On Windows use `mvnw.cmd`.
 
 | Goal | Command |
 |---|---|
