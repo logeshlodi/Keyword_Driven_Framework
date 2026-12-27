@@ -1,7 +1,7 @@
-# Keyword_Driven_Framework
+# project-keyword-driven-selenium
 
-[![CI](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml)
-[![Live demo sites](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
+[![CI](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/ci.yml)
+[![Live demo sites](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/project-keyword-driven-selenium/actions/workflows/live.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -44,13 +44,13 @@ After working through this repository you can explain and build:
 ```mermaid
 flowchart LR
     TC[TestCases sheet<br/>Run Y/N, tags] --> R[TestCaseRunner]
-    S[Steps sheet<br/>PracticeHRM / OrangeHRM / DemoWebShop] --> X[ExcelUtilities]
+    S[Steps sheet<br/>PracticeHRM / OrangeHRM / DemoWebShop] --> X[ExcelUtils]
     X --> R
     R -->|"${baseUrl}, ${env:NAME}"| V[Variables]
     R --> E[Engine]
     E --> K[KeywordRegistry<br/>@Keyword methods]
     K --> A[ActionKeywords]
-    A --> L[Locators]
+    A --> L[LocatorUtils]
     A --> B[BrowserFactory]
     B --> W[(Chrome / Firefox / Edge<br/>local or Selenium Grid)]
     C[FrameworkConfig<br/>-D, env, kdf.properties] --> R
@@ -72,17 +72,17 @@ source. More in [docs/architecture.md](docs/architecture.md).
 ├── mvnw, mvnw.cmd, .mvn/       Maven wrapper
 ├── pom.xml
 └── src
-    ├── main/java/com/lodi/kdf
+    ├── main/java/io/github/logeshlodi/keyworddriven
     │   ├── actionkeywords/   ActionKeywords (the keyword library), @Keyword
     │   ├── config/           FrameworkConfig
     │   ├── constants/        Constants (columns, sheet names, locator types)
     │   ├── driver/           BrowserFactory, BrowserType
     │   ├── executionengine/  Engine, KeywordRegistry, TestCaseRunner, StepFailedException
     │   ├── practice/         PracticeSite (local web server)
-    │   └── utilities/        ExcelUtilities, Locators, TestStep, TestCase, Variables
+    │   └── utils/            ExcelUtils, LocatorUtils, TestStep, TestCase, Variables
     ├── main/resources        kdf.properties, simplelogger.properties, practice-site/
-    ├── test/java/com/lodi/kdf  Unit tests, WorkbookTest, suites/ (browser suites)
-    └── test/resources        TestDataCore.xlsx, junit-platform.properties
+    ├── test/java/io/github/logeshlodi/keyworddriven  Unit tests, WorkbookTest, suites/ (browser suites)
+    └── test/resources        test-data-core.xlsx, junit-platform.properties
 ```
 
 ## Prerequisites
@@ -95,7 +95,7 @@ Maven itself is not needed: `./mvnw` downloads Maven 3.10.3 on first use.
 
 ## Running
 
-All commands run from the `Keyword_Driven_Framework` folder. On Windows use `mvnw.cmd`.
+All commands run from the `project-keyword-driven-selenium` folder. On Windows use `mvnw.cmd`.
 
 | Goal | Command |
 |---|---|
@@ -108,8 +108,8 @@ All commands run from the `Keyword_Driven_Framework` folder. On Windows use `mvn
 | Every live case on the public demo sites (OrangeHRM 5, Demo Web Shop, the-internet) | `./mvnw verify -Plive` |
 | One live case | `./mvnw verify -Plive -Dkdf.testCase=LIVE_04` |
 | Driver script with a summary (`Engine.main`) | `./mvnw compile exec:java -Dkdf.tags=practice` |
-| One unit test class | `./mvnw test -Dtest=LocatorsTest` |
-| Practice site by hand | `./mvnw compile exec:java -Dexec.mainClass=com.lodi.kdf.practice.PracticeSite` then open http://127.0.0.1:8080/login.html (Admin / admin123) |
+| One unit test class | `./mvnw test -Dtest=LocatorUtilsTest` |
+| Practice site by hand | `./mvnw compile exec:java -Dexec.mainClass=io.github.logeshlodi.keyworddriven.practice.PracticeSite` then open http://127.0.0.1:8080/login.html (Admin / admin123) |
 
 Selenium Grid in Docker:
 
@@ -137,7 +137,7 @@ dots as underscores) or `src/main/resources/kdf.properties`, in that order.
 | `kdf.headless` | false | Run without a window |
 | `kdf.timeoutSeconds` | 10 | Explicit wait timeout |
 | `kdf.remoteUrl` | (local) | Selenium Grid or cloud URL |
-| `kdf.workbook` | `src/test/resources/TestDataCore.xlsx` | Workbook to run |
+| `kdf.workbook` | `src/test/resources/test-data-core.xlsx` | Workbook to run |
 | `kdf.tags` | (all) | Comma-separated tags; a case runs if it has any |
 | `kdf.testCase` | (all) | Comma-separated test case IDs |
 | `kdf.evidenceDir` | `target/evidence` | Screenshots and page sources |
@@ -149,7 +149,7 @@ credentials `Admin` / `admin123` are public and used only for practice sites.
 
 ## The workbook
 
-`src/test/resources/TestDataCore.xlsx`:
+`src/test/resources/test-data-core.xlsx`:
 
 | Sheet | Purpose |
 |---|---|

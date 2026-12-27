@@ -2,7 +2,7 @@
 
 ## Beginner
 **Which locator strategies does Selenium have?** id, name, className, tagName, linkText,
-partialLinkText, cssSelector, xpath (see `Locators`). Prefer id, name or CSS; use XPath for text
+partialLinkText, cssSelector, xpath (see `LocatorUtils`). Prefer id, name or CSS; use XPath for text
 or complex relations.
 
 **Implicit or explicit wait?** Explicit (`WebDriverWait` + `ExpectedConditions`) waits for a

@@ -97,7 +97,8 @@ reports, if the HTML surefire report is not enough.
 - Complexity: the largest method is `ActionKeywords.saveEvidence` (about 20 lines); no method
   has nested loops over rows and methods any more.
 - Naming: packages lower case; `ExcelUtilities`, `Locators`, `Engine`, `ActionKeywords` kept for
-  continuity. `gotoURL` kept as the keyword name, `goToUrl` added as an alias.
+  continuity (later renamed to `ExcelUtils` and `LocatorUtils` by the shared naming convention; see
+  [migration-notes.md](migration-notes.md)). `gotoURL` kept as the keyword name, `goToUrl` added as an alias.
 - Test quality: unit tests cover parsing, Excel reading, registry, engine, config, variables,
   browser options and the practice server without a browser; browser suites run in CI.
 - Coverage observations: every non-browser class has tests. Browser keywords are covered

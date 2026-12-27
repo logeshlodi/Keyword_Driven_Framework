@@ -3,8 +3,8 @@
 ## Step-by-step setup
 
 1. Install Java 25 (Temurin, Oracle or your vendor). Check: `java -version`.
-2. Clone: `git clone https://github.com/logeshlodi/Keyword_Driven_Framework.git`
-3. `cd Keyword_Driven_Framework`
+2. Clone: `git clone https://github.com/logeshlodi/project-keyword-driven-selenium.git`
+3. `cd project-keyword-driven-selenium`
 4. `./mvnw verify` (Windows: `mvnw.cmd verify`). The first run downloads Maven and libraries.
 5. `./mvnw verify -Pui` opens Chrome and runs the practice cases.
 
@@ -16,7 +16,7 @@ Set the Project SDK to 25 (File > Project Structure). Run a suite with the green
 `Engine.main` for the driver script.
 
 **Eclipse.** File > Import > Maven > Existing Maven Projects > select the
-`Keyword_Driven_Framework` folder. Eclipse 2025-09 or newer supports Java 25. The old
+`project-keyword-driven-selenium` folder. Eclipse 2025-09 or newer supports Java 25. The old
 `.classpath` and `.settings` files were removed because they pinned Java 1.8; m2e creates them.
 
 **VS Code.** Install the recommended extensions (`.vscode/extensions.json`: Extension Pack for
@@ -49,6 +49,6 @@ browser can open the practice site on 127.0.0.1. On Docker Desktop turn on host 
 | `className takes a single class name` | Use `css=.my-class` for a dotted or compound class. |
 | `Expected text containing ...` | The page differs from the sheet. Open `target/evidence/<ID>.png` and `.html`. |
 | `TimeoutException` on the live suite | The public demo is slow or changed. Rerun with `-Dkdf.timeoutSeconds=30`, then compare the page with the locators in the case's steps sheet (OrangeHRM or DemoWebShop). |
-| Excel says the file is locked | Close the workbook in Excel before a run; `~$TestDataCore.xlsx` is Excel's lock file (ignored by Git). |
+| Excel says the file is locked | Close the workbook in Excel before a run; `~$test-data-core.xlsx` is Excel's lock file (ignored by Git). |
 | Grid run cannot open the practice site | The browser container must use host networking (see Docker above). |
 | Parallel run opens more browsers than expected | Use `-Pparallel -Dkdf.threads=N`; the profile sets the JUnit pool size. |
