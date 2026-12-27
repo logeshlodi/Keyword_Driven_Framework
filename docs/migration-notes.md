@@ -17,3 +17,18 @@
 Old keywords still work: `enterUserName`, `enterPassword`, `click`, `clickLinks`,
 `selectQALead`, and `closeURL` (alias of `closeBrowser`). `clickLogin`, `clickDirectory` and
 `clickSearch` from Legacy_v1 were removed in 2022 already; use `click` with a locator.
+
+## Shared naming convention (December 2026)
+
+Package, class and file names now follow the convention shared by all of Logesh's learning repos.
+The table above shows the names as they were in 2.0. Keyword names, sheet names, the `kdf.*`
+settings and the behaviour did not change, and CI runs the same tests.
+
+| 2.0 | Now | Why |
+|---|---|---|
+| `com.lodi.kdf.*` | `io.github.logeshlodi.keyworddriven.*` | One base package for every repo |
+| `com.lodi.kdf.utilities` | `io.github.logeshlodi.keyworddriven.utils` | Same short package name in every repo |
+| `ExcelUtilities`, `ExcelUtilitiesTest` | `ExcelUtils`, `ExcelUtilsTest` | Helper classes end in `Utils` |
+| `Locators`, `LocatorsTest` | `LocatorUtils`, `LocatorUtilsTest` | Same |
+| `src/test/resources/TestDataCore.xlsx` | `src/test/resources/test-data-core.xlsx` | Data files are lowercase kebab-case; `kdf.workbook` and `Constants.DEFAULT_WORKBOOK` point at the new name, sheets unchanged |
+| `com.lodi:keyword-driven-framework` | `io.github.logeshlodi:project-keyword-driven-selenium` | The artifactId is the repo's planned new name |

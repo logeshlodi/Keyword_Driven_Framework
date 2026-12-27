@@ -49,6 +49,6 @@ browser can open the practice site on 127.0.0.1. On Docker Desktop turn on host 
 | `className takes a single class name` | Use `css=.my-class` for a dotted or compound class. |
 | `Expected text containing ...` | The page differs from the sheet. Open `target/evidence/<ID>.png` and `.html`. |
 | `TimeoutException` on the live suite | The public demo is slow or changed. Rerun with `-Dkdf.timeoutSeconds=30`, then compare the page with the locators in the case's steps sheet (OrangeHRM or DemoWebShop). |
-| Excel says the file is locked | Close the workbook in Excel before a run; `~$TestDataCore.xlsx` is Excel's lock file (ignored by Git). |
+| Excel says the file is locked | Close the workbook in Excel before a run; `~$test-data-core.xlsx` is Excel's lock file (ignored by Git). |
 | Grid run cannot open the practice site | The browser container must use host networking (see Docker above). |
 | Parallel run opens more browsers than expected | Use `-Pparallel -Dkdf.threads=N`; the profile sets the JUnit pool size. |

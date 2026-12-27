@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Renamed to the naming convention shared by all the learning repos: package
+  `io.github.logeshlodi.keyworddriven` (was `com.lodi.kdf`), `utilities` is now `utils`,
+  `ExcelUtilities` is now `ExcelUtils`, `Locators` is now `LocatorUtils`, the workbook is
+  `test-data-core.xlsx` (was `TestDataCore.xlsx`; sheet and keyword names unchanged), and the Maven
+  coordinates are `io.github.logeshlodi:project-keyword-driven-selenium`. Behaviour, the `kdf.*`
+  settings and the tests CI runs are unchanged. See `docs/migration-notes.md`.
+
 ## Every case runs live (December 2026)
 
 - The live run had one case (LIVE_01); PRAC_01 to PRAC_04 ran only on the local Practice HRM site.

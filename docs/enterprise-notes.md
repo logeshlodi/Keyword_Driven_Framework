@@ -23,7 +23,7 @@ which spreadsheets express badly; teams that want tests reviewed in pull request
 
 ## Module by module
 
-### ExcelUtilities (Apache POI)
+### ExcelUtils (Apache POI)
 - Why: Excel is what testers already use; POI is the standard Java library for it.
 - When not: when tests must be reviewed in Git; prefer CSV or YAML then.
 - Trade-off: `WorkbookFactory` + `DataFormatter` give what the user sees, at the cost of loading the whole workbook in memory (fine for thousands of rows; use POI's streaming reader for very large files).

@@ -3,7 +3,7 @@
 ## Beginner
 **What is a keyword-driven framework?** Tests are rows in a table. Each row names an action
 (the keyword), an object (the locator) and data. An engine reads the rows and runs the code
-behind each keyword. Here: `TestDataCore.xlsx` + `Engine` + `ActionKeywords`.
+behind each keyword. Here: `test-data-core.xlsx` + `Engine` + `ActionKeywords`.
 
 **How is it different from data-driven testing?** Data-driven runs the *same* script with many
 data rows. Keyword-driven puts the *steps themselves* in the table. Many frameworks combine
@@ -34,7 +34,7 @@ one failure does not hide the others, and cases can run in parallel.
 with row numbers, and a practice site where they can run their sheet before the real one.
 
 **How would you move away from Excel?** Keep the `TestStep` record and engine; add a reader for
-CSV/YAML/JSON. Only `ExcelUtilities` changes. That is why the engine takes a `List<TestStep>`,
+CSV/YAML/JSON. Only `ExcelUtils` changes. That is why the engine takes a `List<TestStep>`,
 not a sheet.
 
 ## Real enterprise scenarios

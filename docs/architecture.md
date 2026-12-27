@@ -6,7 +6,7 @@
 sequenceDiagram
     participant J as JUnit (PracticeSiteSuiteTest) or Engine.main
     participant R as TestCaseRunner
-    participant X as ExcelUtilities
+    participant X as ExcelUtils
     participant E as Engine
     participant K as KeywordRegistry
     participant A as ActionKeywords
@@ -33,9 +33,9 @@ sequenceDiagram
 
 | Class | Responsibility |
 |---|---|
-| `ExcelUtilities` | Reads TestCases and steps sheets into `TestCase` and `TestStep` records. |
+| `ExcelUtils` | Reads TestCases and steps sheets into `TestCase` and `TestStep` records. |
 | `TestStep`, `TestCase` | Immutable rows. A step parses its own locator and checks its own Test Data. |
-| `Locators` | `type=value` to `By`, with short aliases and clear errors. |
+| `LocatorUtils` | `type=value` to `By`, with short aliases and clear errors. |
 | `Variables` | `${baseUrl}` and `${env:NAME}` placeholders. |
 | `KeywordRegistry` | Finds `@Keyword` methods once; case-insensitive lookup; rejects duplicates and bad signatures. |
 | `Engine` | Runs steps in order through the registry; wraps failures with the row number. |
@@ -52,10 +52,10 @@ sequenceDiagram
 | Keyword-driven (table-driven) testing | The whole project | Test logic lives in a table that non-programmers can read and edit. |
 | Command / reflection dispatch | `KeywordRegistry`, `Engine` | A keyword name becomes a method call without a growing if/else chain. |
 | Annotation-based registration | `@Keyword` | Only intended methods are callable; aliases keep old sheets working. |
-| Factory | `BrowserFactory`, `Locators.parse` | One place knows how to build each browser or locator. |
+| Factory | `BrowserFactory`, `LocatorUtils.parse` | One place knows how to build each browser or locator. |
 | Value objects (records) | `TestStep`, `TestCase` | Immutable data passed explicitly instead of static fields. |
 | Externalized configuration | `FrameworkConfig` | Same code runs locally, in CI and on Grid. |
-| Resource ownership (try-with-resources) | `ActionKeywords`, `PracticeSite`, `ExcelUtilities` | Browsers, servers and files are always closed. |
+| Resource ownership (try-with-resources) | `ActionKeywords`, `PracticeSite`, `ExcelUtils` | Browsers, servers and files are always closed. |
 
 Patterns not used on purpose: Page Object Model (the sheet *is* the page description in this
 style; mixing both is a hybrid framework, see enterprise notes), dependency injection

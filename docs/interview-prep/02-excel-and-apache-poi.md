@@ -2,7 +2,7 @@
 
 ## Beginner
 **Which POI classes read .xlsx?** `XSSFWorkbook` for .xlsx, `HSSFWorkbook` for .xls. Prefer
-`WorkbookFactory.create(stream)`, which picks the right one (`ExcelUtilities.readSteps`).
+`WorkbookFactory.create(stream)`, which picks the right one (`ExcelUtils.readSteps`).
 
 **Do I need both `poi` and `poi-ooxml`?** Depend on `poi-ooxml` only; it brings the matching
 `poi`. The 2022 pom had poi 5.2.5 with poi-ooxml 5.4.0, a mismatch that can fail at run time.
