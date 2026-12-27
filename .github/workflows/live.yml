@@ -38,26 +38,29 @@ jobs:
           java-version: '25'
           cache: maven
       - name: Run the live suite
-        run: ./mvnw -B -ntp verify -Plive -Dkdf.browser=chrome -Dkdf.headless=true -Dkdf.timeoutSeconds=20
+        run: |
+          mkdir -p target
+          ./mvnw -B -ntp verify -Plive -Dkdf.browser=chrome -Dkdf.headless=true -Dkdf.timeoutSeconds=20 2>&1 | tee target/live.log
+          exit "${PIPESTATUS[0]}"
       - name: Summarise the live cases
         if: always()
         run: |
           {
             echo "### Live cases"
             echo
-            echo "| Test | Result |"
+            echo "| Test case | Result |"
             echo "|---|---|"
-            for f in target/surefire-reports/TEST-*.xml; do
-              [ -f "$f" ] || continue
-              python3 - "$f" <<'PY'
-          import sys, xml.etree.ElementTree as ET
-          for case in ET.parse(sys.argv[1]).getroot().iter("testcase"):
-              result = "failed" if case.find("failure") is not None or case.find("error") is not None \
-                  else "skipped" if case.find("skipped") is not None else "passed"
-              print(f"| {case.get('name')} | {result} |")
-          PY
+            grep -oE 'Running [A-Z]+_[0-9]+ .* \([0-9]+ steps\)' target/live.log | sed -E 's/^Running //; s/ \([0-9]+ steps\)$//' | while read -r id rest; do
+              if grep -q "Passed $id " target/live.log; then result=passed; else result=failed; fi
+              echo "| $id $rest | $result |"
             done
+            echo
+            grep -E '^\[(INFO|ERROR|WARNING)\] Tests run: [0-9]+, Failures: [0-9]+, Errors: [0-9]+, Skipped: [0-9]+$' target/live.log | tail -1 | sed -E 's/^\[[A-Z]+\] /Totals: /'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: TEMP list dropdown options in failure evidence
+        if: failure()
+        run: |
+          for f in target/evidence/*.html; do echo "== $f"; python3 -c "import re,sys; h=open(sys.argv[1]).read(); print(re.findall(r'role=\"option\"[^>]*>(?:<[^>]+>)*([^<]+)', h))" "$f"; done
       - name: Upload reports and evidence
         if: always()
         uses: actions/upload-artifact@v7
