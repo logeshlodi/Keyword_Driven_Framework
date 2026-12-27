@@ -35,7 +35,7 @@ box. The workbook path only worked on Windows.
 | CI `grid`: Chrome and Firefox on Selenium Grid in Docker | 4/4 cases pass on each |
 | Grid in Docker locally (Chrome, Firefox; serial and `-Pparallel -Dkdf.threads=2`) | 4/4 pass; pool limited to 2 confirmed in the log |
 | Live OrangeHRM 5 demo (`LIVE_01`), run once in GitHub Actions on 23 Dec 2026 | Pass (52 s) |
-| Live run with every live twin (`LIVE_01` to `LIVE_05`: OrangeHRM 5, Demo Web Shop, the-internet), GitHub Actions, 27 Dec 2026 | LIVE_RESULT |
+| Live run with every live twin (`LIVE_01` to `LIVE_05`: OrangeHRM 5, Demo Web Shop, the-internet), GitHub Actions, 27 Dec 2026 | 5 of 5 pass, none skipped |
 | `Engine.main` via `exec:java -Dkdf.tags=practice` | "4 passed, 0 failed" |
 | Failure path (broken copy of the workbook) | Fails at row 16 with expected and actual text; screenshot and page source saved |
 | `surefire-report:report-only` | Writes `target/reports/surefire.html` |

@@ -57,10 +57,6 @@ jobs:
             echo
             grep -E '^\[(INFO|ERROR|WARNING)\] Tests run: [0-9]+, Failures: [0-9]+, Errors: [0-9]+, Skipped: [0-9]+$' target/live.log | tail -1 | sed -E 's/^\[[A-Z]+\] /Totals: /'
           } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: TEMP list dropdown options in failure evidence
-        if: failure()
-        run: |
-          for f in target/evidence/*.html; do echo "== $f"; python3 -c "import re,sys; h=open(sys.argv[1]).read(); print(re.findall(r'role=\"option\"[^>]*>(?:<[^>]+>)*([^<]+)', h))" "$f"; done
       - name: Upload reports and evidence
         if: always()
         uses: actions/upload-artifact@v7
