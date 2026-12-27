@@ -1,7 +1,7 @@
 # Keyword_Driven_Framework
 
 [![CI](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/ci.yml)
-[![Live OrangeHRM demo](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
+[![Live demo sites](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml/badge.svg)](https://github.com/logeshlodi/Keyword_Driven_Framework/actions/workflows/live.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -37,14 +37,14 @@ After working through this repository you can explain and build:
 | Tests and runners | JUnit 6.1.3, AssertJ 3.27.7 |
 | Logging | SLF4J 2.0.20 (slf4j-simple); POI's Log4j API routed to SLF4J |
 | Grid | Selenium Grid 4 in Docker (`docker-compose.yml`) |
-| CI | GitHub Actions: Ubuntu and Windows; Chrome, Firefox, Edge; Grid; weekly live run |
+| CI | GitHub Actions: Ubuntu and Windows; Chrome, Firefox, Edge; Grid; live run on public demo sites |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     TC[TestCases sheet<br/>Run Y/N, tags] --> R[TestCaseRunner]
-    S[Steps sheet<br/>PracticeHRM / OrangeHRM] --> X[ExcelUtilities]
+    S[Steps sheet<br/>PracticeHRM / OrangeHRM / DemoWebShop] --> X[ExcelUtilities]
     X --> R
     R -->|"${baseUrl}, ${env:NAME}"| V[Variables]
     R --> E[Engine]
@@ -105,7 +105,8 @@ All commands run from the `Keyword_Driven_Framework` folder. On Windows use `mvn
 | Only cases tagged smoke | `./mvnw verify -Pui -Dkdf.tags=smoke` |
 | One case | `./mvnw verify -Pui -Dkdf.testCase=PRAC_03` |
 | Two browsers at a time | `./mvnw verify -Pui,parallel -Dkdf.threads=2` |
-| The OrangeHRM 5 public demo | `./mvnw verify -Plive` |
+| Every live case on the public demo sites (OrangeHRM 5, Demo Web Shop, the-internet) | `./mvnw verify -Plive` |
+| One live case | `./mvnw verify -Plive -Dkdf.testCase=LIVE_04` |
 | Driver script with a summary (`Engine.main`) | `./mvnw compile exec:java -Dkdf.tags=practice` |
 | One unit test class | `./mvnw test -Dtest=LocatorsTest` |
 | Practice site by hand | `./mvnw compile exec:java -Dexec.mainClass=com.lodi.kdf.practice.PracticeSite` then open http://127.0.0.1:8080/login.html (Admin / admin123) |
@@ -154,9 +155,28 @@ credentials `Admin` / `admin123` are public and used only for practice sites.
 |---|---|
 | TestCases | Test Case ID, Description, Steps Sheet, Run (Y/N), Tags |
 | PracticeHRM | Steps for the local Practice HRM site (offline; runs in CI on every PR) |
-| OrangeHRM | Steps for the OrangeHRM 5 public demo (weekly CI run) |
+| OrangeHRM | Steps for the OrangeHRM 5 public demo: LIVE_01, LIVE_02, LIVE_03, LIVE_05 (live run) |
+| DemoWebShop | Steps for Tricentis' Demo Web Shop: LIVE_04 (live run) |
 | Keywords | Every keyword, what it needs and does; the Action Keyword dropdowns read from it |
 | Legacy_v1 | The 2022 layout without a Locator column, kept to show how the framework grew |
+
+### Local cases and their live twins
+
+The PRAC cases run against the local Practice HRM site, so pull request checks never fail
+because someone else's server is slow. Each one has a live twin that teaches the same keywords
+on a real public page, so you can see the lesson work on the internet too (`-Plive`).
+`WorkbookTest` fails if a practice case has no live twin (its Description says "live twin of
+PRAC_nn").
+
+| Local case (PracticeHRM) | Live twin | Live site | Keywords practised |
+|---|---|---|---|
+| PRAC_01 Log in with a valid user | LIVE_02 | [OrangeHRM 5 demo](https://opensource-demo.orangehrmlive.com/) | `verifyTitle`, `enterUserName`, `enterPassword`, `click`, `verifyText`, `waitForVisible` (dashboard widgets load after the page) |
+| PRAC_02 Wrong password shows an error | LIVE_03 | OrangeHRM 5 demo | `verifyText` on the "Invalid credentials" message |
+| PRAC_03 Search the directory by job title (native select) | LIVE_04 | [Demo Web Shop](https://demowebshop.tricentis.com/) advanced search | `clickLinks`, `enterText`, `selectByVisibleText` on a native `<select>`, XPath `verifyText` on the results. OrangeHRM 5 has no native select, and the shop shows no record count, so the twin checks result names instead |
+| PRAC_04 Filter by location (custom dropdown) and reset (alert) | LIVE_05 | OrangeHRM 5 demo, then [the-internet](https://the-internet.herokuapp.com/javascript_alerts) | `selectFromCustomDropdown` (Location), Reset, `acceptAlert` (OrangeHRM has no JavaScript alerts), `takeScreenshot` |
+| PRAC_05 switched off with Run = N | none | none | shows the Run column; runs nowhere on purpose |
+
+LIVE_01 (log in and search the directory by job title) is the original OrangeHRM case and stays.
 
 Steps sheet columns: Test Case ID, Test Case Name, Step Description, Locator (`type=value` or
 `NA`), Action Keyword, Test Data. Locator types: `id`, `name`, `xpath`, `css`/`cssSelector`,
