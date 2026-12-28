@@ -27,8 +27,14 @@ public final class Constants {
      * live twin of PRAC_03, because OrangeHRM 5 has no native {@code <select>} left to practise on.
      */
     public static final String DEMO_SHOP_SHEET = "DemoWebShop";
+    /**
+     * Steps for every common control on public practice sites (the-internet, Selenium's test pages,
+     * jQuery UI demos, Test Pages, Expand Testing): cases CTRL_01 to CTRL_16, tag "controls". Added in
+     * Dec 2026 with the keywords they use; needs the internet, so they are also tagged "live".
+     */
+    public static final String CONTROLS_SHEET = "Controls";
     /** Every sheet whose rows the runner executes (Legacy_v1 is history only). */
-    public static final List<String> RUNNABLE_SHEETS = List.of(PRACTICE_SHEET, LIVE_SHEET, DEMO_SHOP_SHEET);
+    public static final List<String> RUNNABLE_SHEETS = List.of(PRACTICE_SHEET, LIVE_SHEET, DEMO_SHOP_SHEET, CONTROLS_SHEET);
     /** The first layout (no Locator column), kept to show how the framework grew. */
     public static final String LEGACY_SHEET = "Legacy_v1";
     /** Documents each keyword; the Action Keyword dropdowns read their list from here. */

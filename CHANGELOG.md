@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added 28 keywords and a `Controls` sheet so every common control has a keyword and a test case:
+  check boxes and radios, native dropdowns by value and index, multi-selects, confirm and prompt,
+  frames, windows, hover, right- and double-click, drag and drop, keys, file upload, waits for
+  invisible elements, scrolling, shadow DOM, basic auth and cookies. Cases CTRL_01 to CTRL_16 run in
+  the live run (tags `live, controls`) on the-internet, Selenium's test pages, jQuery UI demos, Test
+  Pages and Expand Testing. Every steps sheet's Action Keyword dropdown lists the new keywords. See
+  [docs/controls.md](docs/controls.md).
+
 - Renamed to the naming convention shared by all the learning repos: package
   `io.github.logeshlodi.keyworddriven` (was `com.lodi.kdf`), `utilities` is now `utils`,
   `ExcelUtilities` is now `ExcelUtils`, `Locators` is now `LocatorUtils`, the workbook is

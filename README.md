@@ -22,6 +22,9 @@ After working through this repository you can explain and build:
 3. How an engine maps a keyword to a method with Java reflection (and why that beats if/else).
 4. How to turn a sheet cell such as `css=button[type='submit']` into a Selenium locator.
 5. Explicit waits, native and custom dropdowns, alerts, screenshots on failure.
+   Since Dec 2026 also keywords for every common control: check boxes, multi-selects, confirm and
+   prompt, frames, windows, hover, right- and double-click, drag and drop, keys, upload, waits,
+   scrolling, shadow DOM, basic auth and cookies ([docs/controls.md](docs/controls.md)).
 6. Configuration without code changes: browser, headless, Selenium Grid, tags.
 7. Test isolation and parallel runs (one browser per test case).
 8. CI on several browsers and operating systems, and a scheduled suite against a public demo.
@@ -105,8 +108,9 @@ All commands run from the `project-keyword-driven-selenium` folder. On Windows u
 | Only cases tagged smoke | `./mvnw verify -Pui -Dkdf.tags=smoke` |
 | One case | `./mvnw verify -Pui -Dkdf.testCase=PRAC_03` |
 | Two browsers at a time | `./mvnw verify -Pui,parallel -Dkdf.threads=2` |
-| Every live case on the public demo sites (OrangeHRM 5, Demo Web Shop, the-internet) | `./mvnw verify -Plive` |
+| Every live case on the public demo sites (OrangeHRM 5, Demo Web Shop, the-internet, Selenium's test pages, jQuery UI, Test Pages, Expand Testing) | `./mvnw verify -Plive` |
 | One live case | `./mvnw verify -Plive -Dkdf.testCase=LIVE_04` |
+| Only the control cases (live) | `./mvnw verify -Plive -Dkdf.tags=controls` |
 | Driver script with a summary (`Engine.main`) | `./mvnw compile exec:java -Dkdf.tags=practice` |
 | One unit test class | `./mvnw test -Dtest=LocatorUtilsTest` |
 | Practice site by hand | `./mvnw compile exec:java -Dexec.mainClass=io.github.logeshlodi.keyworddriven.practice.PracticeSite` then open http://127.0.0.1:8080/login.html (Admin / admin123) |
@@ -157,6 +161,7 @@ credentials `Admin` / `admin123` are public and used only for practice sites.
 | PracticeHRM | Steps for the local Practice HRM site (offline; runs in CI on every PR) |
 | OrangeHRM | Steps for the OrangeHRM 5 public demo: LIVE_01, LIVE_02, LIVE_03, LIVE_05 (live run) |
 | DemoWebShop | Steps for Tricentis' Demo Web Shop: LIVE_04 (live run) |
+| Controls | Steps for every common control on public practice sites: CTRL_01 to CTRL_16 (live run, tag `controls`, see [docs/controls.md](docs/controls.md)) |
 | Keywords | Every keyword, what it needs and does; the Action Keyword dropdowns read from it |
 | Legacy_v1 | The 2022 layout without a Locator column, kept to show how the framework grew |
 
@@ -200,6 +205,7 @@ questions with answers, real scenarios, common mistakes and trade-offs for each 
 
 ## More documentation
 
+- [Keywords for every common control](docs/controls.md)
 - [Architecture and design patterns](docs/architecture.md)
 - [Enterprise perspective](docs/enterprise-notes.md): when to use this approach, and when not
 - [Setup, IDEs and troubleshooting](docs/setup-and-troubleshooting.md)
