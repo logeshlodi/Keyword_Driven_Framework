@@ -40,7 +40,7 @@
         <!-- Plugins -->
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
         <surefire.plugin.version>3.7.0</surefire.plugin.version>
-        <enforcer.plugin.version>3.7.0</enforcer.plugin.version>
+        <enforcer.plugin.version>3.8.0</enforcer.plugin.version>
         <exec.plugin.version>3.8.0</exec.plugin.version>
 
         <!-- Which JUnit tags run; the profiles below change them. -->
