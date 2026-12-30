@@ -202,6 +202,8 @@ reading one Excel row to running on Selenium Grid in CI.
 
 [docs/interview-prep/](docs/interview-prep/README.md): beginner, intermediate and advanced
 questions with answers, real scenarios, common mistakes and trade-offs for each topic.
+Start with [How to explain this repo in an interview](docs/interview-prep/00-how-to-explain-this-repo.md):
+a two-minute answer, design choices, one problem solved and the follow-up questions to expect.
 
 ## More documentation
 

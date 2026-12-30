@@ -17,6 +17,12 @@
   coordinates are `io.github.logeshlodi:project-keyword-driven-selenium`. Behaviour, the `kdf.*`
   settings and the tests CI runs are unchanged. See `docs/migration-notes.md`.
 
+### Interview notes (December 29, 2026)
+
+- Added `docs/interview-prep/00-how-to-explain-this-repo.md`: a two-minute answer, design choices
+  with their trade-offs, one problem solved (STAR), follow-up questions and what to improve next.
+  Linked first from the interview-prep README and from the main README.
+
 ## Every case runs live (December 2026)
 
 - The live run had one case (LIVE_01); PRAC_01 to PRAC_04 ran only on the local Practice HRM site.
